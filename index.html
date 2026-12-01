@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAFEWAY | Safety Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<main class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">R</div>
+      <span>SAFEWAY</span>
+    </div>
+    <button class="profile">👤</button>
+  </header>
+
+  <section class="welcome">
+    <p class="eyebrow">YOUR PERSONAL SAFETY SPACE</p>
+    <h1>Hello there! 👋</h1>
+    <p>Stay connected. Stay prepared. Stay protected.</p>
+</section>
+
+  <section class="status-card">
+    <div>
+      <span class="status-dot"></span>
+      <span class="status-label">SAFETY STATUS</span>
+      <h2>You're in control.</h2>
+      <p>Your safety tools are ready to use.</p>
+    </div>
+    <div class="shield">🛡️</div>
+  </section>
+
+  <section class="sos-section">
+    <p class="section-label">NEED HELP URGENTLY?</p>
+    <button class="sos-button" id="sosButton">
+      <span> SOS </span>
+      <small>EMERGENCY</small>
+    </button>
+    <p class="sos-hint">Tap for emergency assistance</p>
+  </section>
+
+  <section class="features">
+    <div class="section-heading">
+      <h2>Quick access</h2>
+      <span>Explore tools</span>
+    </div>
+
+    <div class="feature-grid">
+
+  <button class="feature-card" onclick="openNavigation()">
+    <span class="feature-icon">🗺️</span>
+    <strong>Safe Navigation</strong>
+    <small>Explore safer routes</small>
+  </button>
+
+  <button class="feature-card" onclick="openJourney()">
+    <span class="feature-icon">⏱️</span>
+    <strong>Journey Timer</strong>
+    <small>Track your journey</small>
+  </button>
+
+  <button class="feature-card" onclick="openAI()">
+    <span class="feature-icon">🤖</span>
+    <strong>AI Safety Assistant</strong>
+    <small>Your safety assistant</small>
+  </button>
+
+  <button class="feature-card" onclick="openTrustedCircle()">
+    <span class="feature-icon">👥</span>
+    <strong>Trusted Contacts</strong>
+    <small>Your support circle</small>
+  </button>
+
+</div>
+  </section>
+
+  <section class="bracelet-card">
+    <div class="bracelet-icon">⌚</div>
+    <div class="bracelet-info">
+      <span class="section-label">SMART WEARABLE</span>
+      <h2>Safeway Bracelet</h2>
+      <p>Connect your safety bracelet to your phone.</p>
+      <button id="connectButton">Connect Bracelet →</button>
+    </div>
+  </section>
+  <!-- TRUSTED CIRCLE SCREEN -->
+<section id="trustedCircleScreen" class="trusted-screen" hidden>
+
+  <button class="back-button" onclick="closeTrustedCircle()">
+    ← Back to Dashboard
+  </button>
+
+  <div class="navigation-heading">
+    <span class="section-label">YOUR SUPPORT NETWORK</span>
+    <h2>Trusted Circle 💚</h2>
+    <p>Add people you trust and keep their contact details ready.</p>
+  </div>
+
+  <div class="trusted-form-card">
+    <h3>+ Add a trusted contact</h3>
+
+    <label for="contactName">CONTACT NAME</label>
+    <input
+      type="text"
+      id="contactName"
+      placeholder="Enter full name"
+    >
+
+    <label for="contactPhone">PHONE NUMBER</label>
+    <input
+      type="tel"
+      id="contactPhone"
+      placeholder="Enter phone number"
+    >
+
+    <label for="contactRelation">RELATIONSHIP (OPTIONAL)</label>
+    <input
+      type="text"
+      id="contactRelation"
+      placeholder="e.g. Friend, Parent, Sibling"
+    >
+
+    <button id="addContactButton">
+      Save Contact →
+    </button>
+  </div>
+
+  <div class="trusted-list-card">
+    <h3>Your Trusted People</h3>
+    <p>Your saved emergency contacts will appear here.</p>
+
+    <div id="trustedContactsList">
+      <div class="empty-contacts">
+        <span>👥</span>
+        <p>No contacts added yet.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bracelet-sos-info">
+    <span>🛡️</span>
+    <div>
+      <strong>Your Circle, Your Support</strong>
+      <p>These contacts can be used in your emergency alert workflow once SOS messaging is integrated.</p>
+    </div>
+  </div>
+
+</section>
+  <!-- SAFE NAVIGATION SCREEN -->
+<section id="navigationScreen" class="navigation-screen" hidden>
+
+  <button class="back-button" onclick="closeNavigation()">
+    ← Back to Dashboard
+  </button>
+
+  <div class="navigation-heading">
+    <span class="section-label">RAKSHA SAFE ROUTES</span>
+    <h2>Where are you going?</h2>
+    <p>Plan your journey with confidence.</p>
+  </div>s
+
+  <div class="destination-box">
+    <label>YOUR DESTINATION</label>
+    <input
+      type="text"
+      id="destinationInput"
+      placeholder="Enter destination..."
+    >
+    <button id="searchRouteButton">Find Route →</button>
+  </div>
+
+  <div class="map-placeholder">
+    <div class="map-pin">📍</div>
+    <h3>RAKSHA Map</h3>
+    <p>Your map will appear here.</p>
+    <span>LIVE MAP INTEGRATION COMING SOON</span>
+  </div>
+
+  <div class="location-card">
+    <span>📍</span>
+    <div>
+      <strong>Current Location</strong>
+      <p>Location access not connected yet</p>
+    </div>
+  </div>
+
+  <div class="route-result" id="routeResult" hidden>
+    <h3>Destination entered</h3>
+    <p id="destinationResult"></p>
+    <small>Live route calculation will be added next.</small>
+  </div>
+
+</section>
+<!-- JOURNEY TIMER SCREEN -->
+<section id="journeyScreen" class="journey-screen" hidden>
+
+  <button class="back-button" onclick="closeJourney()">
+    ← Back to Dashboard
+  </button>
+
+  <div class="navigation-heading">
+    <span class="section-label">RAKSHA JOURNEY PROTECTION</span>
+    <h2>Your Journey Matters 💜</h2>
+    <p>Keep your trusted circle informed while travelling.</p>
+  </div>
+
+  <div class="timer-card">
+    <span class="section-label">JOURNEY DURATION</span>
+    <div id="timerDisplay">00:00:00</div>
+    <p id="journeyStatus">Your journey has not started.</p>
+  </div>
+
+  <div class="destination-box">
+    <label>YOUR DESTINATION</label>
+    <input
+      type="text"
+      id="journeyDestination"
+      placeholder="Where are you going?"
+    >
+
+    <label>EXPECTED ARRIVAL TIME</label>
+    <input type="time" id="arrivalTime">
+    
+    <button id="startJourneyButton">Start Journey →</button>
+  </div>
+
+  <div class="journey-actions">
+    <button id="completeJourneyButton" disabled>
+      ✓ Complete Journey
+    </button>
+  </div>
+
+  <div class="location-card">
+    <span>🛡️</span>
+    <div>
+      <strong>Journey Protection</strong>
+      <p>Overdue journey alerts will be added in the next stage.</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- RAKSHA SMART BRACELET SCREEN -->
+<section id="braceletScreen" class="bracelet-screen" hidden>
+
+  <button class="back-button" onclick="closeBracelet()">
+    ← Back to Dashboard
+  </button>
+
+  <div class="navigation-heading">
+    <span class="section-label">RAKSHA SMART WEARABLE</span>
+    <h2>Your Safety Bracelet ⌚</h2>
+    <p>Stay connected to your personal safety companion.</p>
+  </div>
+
+  <div class="device-card">
+
+    <div class="device-visual">
+      <div class="device-orbit">
+        <div class="device-watch">
+          <div class="watch-screen">
+            <span>R</span>
+            <small>RAKSHA</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3>RAKSHA Bracelet</h3>
+    <p>Your wearable safety companion</p>
+
+    <div class="connection-status">
+      <span class="status-dot"></span>
+      <span id="braceletStatus">Not connected</span>
+    </div>
+
+  </div>
+
+  <div class="device-info-grid">
+
+    <div class="device-info">
+      <span>🔵</span>
+      <strong>Bluetooth</strong>
+      <small id="bluetoothStatus">Not connected</small>
+    </div>
+
+    <div class="device-info">
+      <span>🔋</span>
+      <strong>Battery</strong>
+      <small id="batteryStatus">Not available</small>
+    </div>
+
+  </div>
+
+  <div class="pairing-card">
+    <h3>Connect your bracelet</h3>
+    <p>Turn on your bracelet and make sure Bluetooth is enabled.</p>
+
+    <button id="pairBraceletButton">
+      Search for Bracelet →
+    </button>
+
+    <p id="pairingMessage">
+      Your device has not been paired yet.
+    </p>
+  </div>
+
+  <div class="bracelet-sos-info">
+    <span>🆘</span>
+    <div>
+      <strong>Emergency SOS Button</strong>
+      <p>Your physical bracelet button will trigger the emergency workflow after hardware integration.</p>
+    </div>
+  </div>
+
+</section>
+<section id="aiScreen" class="ai-screen" hidden>
+
+    <button class="back-button" onclick="closeAI()">
+        ← Back to Dashboard
+    </button>
+
+    <div class="navigation-heading">
+        <span class="section-label">RAKSHA INTELLIGENCE</span>
+        <h2>AI Rakshak ✨</h2>
+        <p>Your personal safety assistant, whenever you need help.</p>
+    </div>
+
+    <div class="ai-status-card">
+        <div class="ai-avatar">✦</div>
+        <div>
+            <h3>Rakshak Assistant</h3>
+            <p>Here to help you stay safe</p>
+            <span class="ai-online">● Assistant available</span>
+        </div>
+    </div>
+
+    <div class="chat-box" id="chatBox">
+        <div class="chat-message ai-message">
+            Hello! 👋 I'm AI Rakshak.
+            <br><br>
+            Tell me what's happening. I'll help you think through safe next steps.
+        </div>
+    </div>
+
+    <div class="chat-input-card">
+        <input
+            type="text"
+            id="aiInput"
+            placeholder="Describe your situation..."
+        >
+        <button id="sendAIButton">➤</button>
+    </div>
+
+    <p class="ai-disclaimer">
+        AI Rakshak is a prototype and is not a substitute for emergency services.
+        If you are in immediate danger, contact local emergency services.
+    </p>
+
+</section>
+  <nav class="bottom-nav">
+    <button class="nav-item active">⌂<small>Home</small></button>
+    <button class="nav-item" onclick="showMessage('Explore is coming soon!')">⌖<small>Explore</small></button>
+    <button class="nav-item" onclick="showMessage('AI Rakshak is coming soon!')">✧<small>AI</small></button>
+    <button class="nav-item" onclick="showMessage('Profile is coming soon!')">♙<small>Profile</small></button>
+  </nav>
+
+</main>
+
+<div id="toast" class="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>

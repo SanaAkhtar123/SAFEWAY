@@ -1,0 +1,1407 @@
+:root {
+  --bg: #080d1c;
+  --card: #111a30;
+  --card-light: #192440;
+  --purple: #9065f5;
+  --purple-light: #b69aff;
+  --white: #ffffff;
+  --muted: #a4aec5;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #080d1c;
+  color: var(--white);
+  min-height: 100vh;
+  padding: 25px 15px 110px;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.app {
+  width: 100%;
+  max-width: 480px;
+  margin: auto;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 35px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.logo {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #a67aff, #6040d9);
+  font-size: 23px;
+}
+
+.profile {
+  width: 42px;
+  height: 42px;
+  border: 1px solid #303b59;
+  border-radius: 50%;
+  background: var(--card);
+  color: white;
+  font-size: 19px;
+}
+
+.welcome {
+  margin-bottom: 24px;
+}
+
+.eyebrow,
+.section-label {
+  color: var(--purple-light);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.welcome h1 {
+  font-size: 29px;
+  margin: 10px 0 7px;
+}
+
+.welcome p:last-child {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.status-card {
+  background: linear-gradient(120deg, #1b2850, #30205b);
+  border: 1px solid #443477;
+  padding: 22px;
+  border-radius: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.status-dot {
+  display: inline-block;
+  height: 8px;
+  width: 8px;
+  background: #6ce5b0;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+.status-label {
+  color: #c5b2ff;
+  font-size: 10px;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+.status-card h2 {
+  font-size: 19px;
+  margin: 12px 0 5px;
+}
+
+.status-card p {
+  color: #c2c6d7;
+  font-size: 11px;
+}
+
+.shield {
+  font-size: 42px;
+  background: #ffffff15;
+  padding: 13px;
+  border-radius: 18px;
+}
+
+.sos-section {
+  text-align: center;
+  padding: 10px 0 30px;
+}
+
+.sos-button {
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  border: 7px solid #e05b86;
+  background: linear-gradient(145deg, #ff527c, #cf245d);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 20px auto 12px;
+  box-shadow: 0 0 0 10px #ff527c15, 0 0 40px #ff527c45;
+  transition: transform .2s;
+}
+
+.sos-button:active {
+  transform: scale(.94);
+}
+
+.sos-button span {
+  font-size: 37px;
+  font-weight: 800;
+}
+
+.sos-button small {
+  font-size: 9px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.sos-hint {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.features {
+  margin-bottom: 25px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.section-heading h2 {
+  font-size: 19px;
+}
+
+.section-heading span {
+  color: var(--purple-light);
+  font-size: 11px;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.feature-card {
+  background: var(--card);
+  border: 1px solid #26314b;
+  border-radius: 18px;
+  padding: 17px 13px;
+  text-align: left;
+  color: white;
+  min-height: 135px;
+  transition: .2s;
+}
+
+.feature-card:hover {
+  background: var(--card-light);
+  border-color: var(--purple);
+  transform: translateY(-3px);
+}
+
+.feature-icon {
+  display: block;
+  font-size: 25px;
+  margin-bottom: 13px;
+}
+
+.feature-card strong {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 5px;
+}
+
+.feature-card small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.bracelet-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 20px 16px;
+  background: linear-gradient(120deg, #171e39, #251d49);
+  border: 1px solid #483778;
+  border-radius: 20px;
+  margin-bottom: 25px;
+}
+
+.bracelet-icon {
+  font-size: 38px;
+  background: #9065f526;
+  padding: 14px;
+  border-radius: 17px;
+}
+
+.bracelet-info h2 {
+  font-size: 16px;
+  margin: 8px 0 5px;
+}
+
+.bracelet-info p {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.bracelet-info button {
+  border: 0;
+  background: var(--purple);
+  color: white;
+  border-radius: 9px;
+  padding: 9px 12px;
+  font-size: 10px;
+  font-weight: 700;
+  margin-top: 12px;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(450px, calc(100% - 30px));
+  background: #151e34ee;
+  border: 1px solid #34405b;
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  padding: 12px 5px;
+  display: flex;
+  justify-content: space-around;
+  z-index: 10;
+}
+
+.nav-item {
+  background: none;
+  border: none;
+  color: #9ca8c0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 22px;
+}
+
+.nav-item small {
+  font-size: 9px;
+}
+
+.nav-item.active {
+  color: var(--purple-light);
+}
+
+.toast {
+  position: fixed;
+  bottom: 95px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #292044;
+  border: 1px solid var(--purple);
+  padding: 12px 18px;
+  border-radius: 12px;
+  color: white;
+  font-size: 12px;
+  display: none;
+  width: max-content;
+  max-width: 90%;
+  z-index: 20;
+}
+
+.toast.show {
+  display: block;
+}
+
+@media (min-width: 700px) {
+  body {
+    padding-top: 40px;
+  }
+
+  .app {
+    max-width: 520px;
+  }
+}
+/* SAFE NAVIGATION SCREEN */
+
+.navigation-screen {
+  margin-top: 25px;
+  padding-bottom: 25px;
+}
+
+.back-button {
+  background: #192440;
+  color: white;
+  border: 1px solid #354264;
+  padding: 11px 16px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  font-size: 12px;
+}
+
+.navigation-heading {
+  margin-bottom: 22px;
+}
+
+.navigation-heading h2 {
+  font-size: 25px;
+  margin: 10px 0 7px;
+}
+
+.navigation-heading p {
+  color: #a4aec5;
+  font-size: 12px;
+}
+
+.destination-box {
+  background: #111a30;
+  border: 1px solid #303c5c;
+  border-radius: 18px;
+  padding: 18px;
+  margin-bottom: 18px;
+}
+
+.destination-box label {
+  display: block;
+  color: #b69aff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.destination-box input {
+  width: 100%;
+  padding: 14px;
+  background: #080d1c;
+  color: white;
+  border: 1px solid #354264;
+  border-radius: 10px;
+  outline: none;
+  margin-bottom: 12px;
+  font-family: inherit;
+}
+
+.destination-box input:focus {
+  border-color: #9065f5;
+}
+
+.destination-box button {
+  width: 100%;
+  padding: 13px;
+  background: linear-gradient(120deg, #9065f5, #6844d9);
+  border: none;
+  color: white;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+.map-placeholder {
+  min-height: 230px;
+  border-radius: 20px;
+  border: 1px solid #41446b;
+  background:
+    radial-gradient(circle at 30% 40%, #49347b 0%, transparent 35%),
+    linear-gradient(135deg, #172b3b, #17132e);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+.map-pin {
+  font-size: 38px;
+  margin-bottom: 12px;
+}
+
+.map-placeholder h3 {
+  font-size: 17px;
+  margin-bottom: 5px;
+}
+
+.map-placeholder p {
+  color: #b5bed1;
+  font-size: 11px;
+}
+
+.map-placeholder span {
+  color: #b69aff;
+  font-size: 8px;
+  letter-spacing: 1px;
+  margin-top: 17px;
+}
+
+.location-card {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  background: #111a30;
+  border: 1px solid #303c5c;
+  padding: 16px;
+  border-radius: 15px;
+  margin-bottom: 15px;
+}
+
+.location-card > span {
+  font-size: 25px;
+}
+
+.location-card strong {
+  font-size: 12px;
+}
+
+.location-card p {
+  color: #a4aec5;
+  font-size: 10px;
+  margin-top: 5px;
+}
+
+.route-result {
+  background: #211c40;
+  border: 1px solid #9065f5;
+  padding: 17px;
+  border-radius: 15px;
+}
+
+.route-result h3 {
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.route-result p {
+  color: #c7b6ff;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.route-result small {
+  color: #a4aec5;
+  font-size: 10px;
+}
+
+[hidden] {
+  display: none !important;
+}
+/* RAKSHA JOURNEY TIMER */
+
+.journey-screen {
+  margin-top: 25px;
+  padding-bottom: 25px;
+}
+
+.timer-card {
+  background: linear-gradient(145deg, #30205b, #172744);
+  border: 1px solid #62469b;
+  border-radius: 22px;
+  padding: 30px 18px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+#timerDisplay {
+  font-size: 39px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #c4aaff;
+  margin: 20px 0 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+#journeyStatus {
+  color: #c4c9da;
+  font-size: 12px;
+}
+
+.journey-screen .destination-box {
+  margin-bottom: 15px;
+}
+
+.journey-screen .destination-box input[type="time"] {
+  color-scheme: dark;
+}
+
+.journey-actions {
+  margin-bottom: 18px;
+}
+
+#completeJourneyButton {
+  width: 100%;
+  padding: 15px;
+  background: #1e684f;
+  color: white;
+  border: 1px solid #45b88e;
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+#completeJourneyButton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+#startJourneyButton {
+  margin-top: 5px;
+}
+
+.journey-screen .location-card {
+  margin-top: 10px;
+}
+/* RAKSHA SMART BRACELET SCREEN */
+
+.bracelet-screen {
+  margin-top: 25px;
+  padding-bottom: 25px;
+}
+
+.device-card {
+  background: linear-gradient(145deg, #211c45, #111d35);
+  border: 1px solid #58418b;
+  border-radius: 24px;
+  padding: 24px 18px;
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.device-visual {
+  display: flex;
+  justify-content: center;
+  padding: 20px 0 25px;
+}
+
+.device-orbit {
+  width: 175px;
+  height: 175px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #7653c9, #29234f 65%, #171b34);
+  border: 1px solid #8866db;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 35px #9065f544;
+}
+
+.device-watch {
+  width: 76px;
+  height: 112px;
+  background: linear-gradient(90deg, #252a42, #59617c, #20263e);
+  border-radius: 24px;
+  padding: 9px;
+  box-shadow: 0 12px 25px #0008;
+  transform: rotate(-12deg);
+}
+
+.watch-screen {
+  height: 100%;
+  background: linear-gradient(145deg, #11182c, #38265f);
+  border: 2px solid #9b83e8;
+  border-radius: 17px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.watch-screen span {
+  color: #c2a8ff;
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.watch-screen small {
+  color: white;
+  font-size: 7px;
+  letter-spacing: 1px;
+}
+
+.device-card h3 {
+  font-size: 19px;
+  margin-bottom: 6px;
+}
+
+.device-card > p {
+  color: #a4aec5;
+  font-size: 11px;
+  margin-bottom: 17px;
+}
+
+.connection-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff10;
+  border: 1px solid #ffffff20;
+  border-radius: 30px;
+  padding: 9px 15px;
+  color: #c6b7ff;
+  font-size: 11px;
+}
+
+.device-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.device-info {
+  background: #111a30;
+  border: 1px solid #303c5c;
+  border-radius: 17px;
+  padding: 17px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.device-info span {
+  font-size: 24px;
+}
+
+.device-info strong {
+  font-size: 12px;
+}
+
+.device-info small {
+  color: #a4aec5;
+  font-size: 10px;
+}
+
+.pairing-card {
+  background: #151e36;
+  border: 1px solid #493875;
+  border-radius: 19px;
+  padding: 20px;
+  margin-bottom: 18px;
+}
+
+.pairing-card h3 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.pairing-card > p {
+  color: #a4aec5;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+#pairBraceletButton {
+  width: 100%;
+  background: linear-gradient(120deg, #9065f5, #6844d9);
+  border: none;
+  color: white;
+  padding: 14px;
+  border-radius: 11px;
+  font-weight: 700;
+  margin: 17px 0 10px;
+}
+
+#pairingMessage {
+  text-align: center;
+  font-size: 10px;
+}
+
+.bracelet-sos-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  background: #321d36;
+  border: 1px solid #79405e;
+  border-radius: 17px;
+  padding: 17px;
+}
+
+.bracelet-sos-info > span {
+  font-size: 25px;
+}
+
+.bracelet-sos-info strong {
+  font-size: 12px;
+}
+
+.bracelet-sos-info p {
+  color: #c5b5c9;
+  font-size: 10px;
+  line-height: 1.6;
+  margin-top: 6px;
+}
+/* AI RAKSHAK SCREEN */
+
+.ai-screen {
+    padding: 20px;
+    padding-bottom: 30px;
+    color: white;
+}
+
+.ai-status-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px;
+    margin: 20px 0;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #202d59, #493b80);
+    border: 1px solid #6375ad;
+}
+
+.ai-avatar {
+    width: 55px;
+    height: 55px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    background: linear-gradient(135deg, #7b6cff, #39c6ed);
+}
+
+.ai-status-card h3 {
+    margin: 0 0 5px;
+}
+
+.ai-status-card p {
+    margin: 0 0 7px;
+    color: #c4c9e8;
+    font-size: 13px;
+}
+
+.ai-online {
+    color: #70e8bd;
+    font-size: 12px;
+}
+
+.chat-box {
+    min-height: 300px;
+    max-height: 400px;
+    overflow-y: auto;
+    padding: 15px;
+    border-radius: 20px;
+    background: #101a35;
+    border: 1px solid #34456f;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.chat-message {
+    max-width: 85%;
+    padding: 14px;
+    border-radius: 16px;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.ai-message {
+    align-self: flex-start;
+    background: #29375e;
+    color: white;
+    border-bottom-left-radius: 4px;
+}
+
+.user-message {
+    align-self: flex-end;
+    background: linear-gradient(135deg, #6655d9, #8465ee);
+    color: white;
+    border-bottom-right-radius: 4px;
+}
+
+.chat-input-card {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 16px;
+    background: #202d4d;
+    border: 1px solid #52658f;
+}
+
+.chat-input-card input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 14px;
+}
+
+.chat-input-card input::placeholder {
+    color: #aab4d1;
+}
+
+.chat-input-card button {
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #7563ee, #398ce8);
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.ai-disclaimer {
+    color: #aab4d1;
+    font-size: 11px;
+    line-height: 1.5;
+    text-align: center;
+    margin-top: 15px;
+}
+/* ==================================
+   SAFEWAY - QUANTUM NEON THEME
+   FULL SCREEN + TOP NAVIGATION
+================================== */
+
+:root {
+  --bg: #101820;
+  --card: #192630;
+  --card-light: #223541;
+  --purple: #00e5a8;
+  --purple-light: #00a8ff;
+  --white: #f4faff;
+  --muted: #9aabba;
+}
+
+/* FULL SCREEN */
+body {
+  background: #101820;
+  color: var(--white);
+  min-height: 100vh;
+  padding: 125px 4% 35px;
+}
+
+.app {
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+}
+
+/* TOP BRAND BAR */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 14px 4%;
+  margin: 0;
+  background: #101820f5;
+  border-bottom: 1px solid #263b48;
+  backdrop-filter: blur(15px);
+  z-index: 100;
+}
+
+.brand {
+  letter-spacing: 2px;
+}
+
+.logo {
+  background: linear-gradient(135deg, #00e5a8, #00a8ff);
+  color: #101820;
+}
+
+/* TOP NAVIGATION */
+.bottom-nav {
+  position: fixed;
+  top: 68px;
+  bottom: auto;
+  left: 0;
+  transform: none;
+  width: 100%;
+  border-radius: 0;
+  border: none;
+  border-bottom: 1px solid #263b48;
+  background: #14212bf5;
+  backdrop-filter: blur(15px);
+  padding: 10px 3%;
+  justify-content: center;
+  gap: clamp(12px, 4vw, 55px);
+  z-index: 99;
+}
+
+.nav-item {
+  flex-direction: row;
+  gap: 7px;
+  font-size: 17px;
+  color: #9aabba;
+}
+
+.nav-item small {
+  font-size: 12px;
+}
+
+.nav-item.active {
+  color: #00e5a8;
+}
+
+/* HEADINGS */
+.eyebrow,
+.section-label {
+  color: #00e5a8;
+}
+
+.welcome h1 {
+  font-size: clamp(28px, 4vw, 42px);
+}
+
+/* STATUS CARD */
+.status-card {
+  background: linear-gradient(120deg, #153b3b, #18364b);
+  border: 1px solid #087e78;
+  box-shadow: 0 0 25px #00e5a810;
+}
+
+.status-label {
+  color: #00e5a8;
+}
+
+.shield {
+  background: #00e5a820;
+}
+
+/* SOS - KEEP EMERGENCY RED */
+.sos-button {
+  box-shadow: 0 0 0 10px #ff527c15,
+              0 0 40px #ff527c45;
+}
+
+/* FEATURE CARDS */
+.feature-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.feature-card {
+  background: #192630;
+  border: 1px solid #29414e;
+  border-radius: 18px;
+  padding: 23px;
+}
+
+.feature-card:hover {
+  background: #223541;
+  border-color: #00e5a8;
+  box-shadow: 0 0 22px #00e5a815;
+}
+
+.feature-icon {
+  color: #00e5a8;
+}
+
+.section-heading span {
+  color: #00a8ff;
+}
+
+/* BRACELET */
+.bracelet-card {
+  background: linear-gradient(120deg, #173a3b, #19354b);
+  border-color: #087e78;
+}
+
+.bracelet-icon {
+  background: #00e5a820;
+}
+
+.bracelet-info button {
+  background: linear-gradient(120deg, #00e5a8, #00a8ff);
+  color: #101820;
+}
+
+/* INPUTS AND BUTTONS */
+.destination-box,
+.location-card,
+.device-info,
+.pairing-card {
+  background: #192630;
+  border-color: #29414e;
+}
+
+.destination-box label {
+  color: #00e5a8;
+}
+
+.destination-box input {
+  background: #101820;
+  border-color: #36505e;
+}
+
+.destination-box input:focus {
+  border-color: #00e5a8;
+}
+
+.destination-box button,
+#pairBraceletButton {
+  background: linear-gradient(120deg, #00e5a8, #00a8ff);
+  color: #101820;
+}
+
+.back-button {
+  background: #192630;
+  border-color: #36505e;
+}
+
+.route-result {
+  background: #153b3b;
+  border-color: #00e5a8;
+}
+
+.route-result p {
+  color: #00e5a8;
+}
+
+/* JOURNEY TIMER */
+.timer-card {
+  background: linear-gradient(145deg, #153b3b, #18364b);
+  border-color: #087e78;
+}
+
+#timerDisplay {
+  color: #00e5a8;
+}
+
+/* BRACELET */
+.device-card {
+  background: linear-gradient(145deg, #18364b, #153b3b);
+  border-color: #087e78;
+}
+
+.device-orbit {
+  background: radial-gradient(circle, #087e78, #123b47 65%, #101820);
+  border-color: #00e5a8;
+  box-shadow: 0 0 35px #00e5a830;
+}
+
+.watch-screen {
+  background: linear-gradient(145deg, #101820, #164b4a);
+  border-color: #00e5a8;
+}
+
+.watch-screen span {
+  color: #00e5a8;
+}
+
+.connection-status {
+  color: #00e5a8;
+}
+
+.pairing-card {
+  border-color: #087e78;
+}
+
+/* AI ASSISTANT */
+.ai-status-card {
+  background: linear-gradient(135deg, #153b3b, #18364b);
+  border-color: #087e78;
+}
+
+.ai-avatar {
+  background: linear-gradient(135deg, #00e5a8, #00a8ff);
+  color: #101820;
+}
+
+.chat-box {
+  background: #14232d;
+  border-color: #294b59;
+}
+
+.ai-message {
+  background: #243b48;
+}
+
+.user-message {
+  background: linear-gradient(135deg, #007e79, #087db4);
+}
+
+.chat-input-card {
+  background: #192c37;
+  border-color: #36505e;
+}
+
+.chat-input-card button {
+  background: linear-gradient(135deg, #00e5a8, #00a8ff);
+  color: #101820;
+}
+
+/* TOAST */
+.toast {
+  background: #183b3b;
+  border-color: #00e5a8;
+}
+
+/* RESPONSIVE LAYOUT */
+@media (min-width: 1100px) {
+  .feature-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .sos-section {
+    padding: 25px 0 40px;
+  }
+}
+
+@media (max-width: 700px) {
+  body {
+    padding: 125px 16px 30px;
+  }
+
+  .bottom-nav {
+    gap: 13px;
+    padding: 12px 5px;
+    overflow-x: auto;
+    justify-content: flex-start;
+  }
+
+  .nav-item {
+    flex-shrink: 0;
+    font-size: 15px;
+  }
+
+  .nav-item small {
+    font-size: 10px;
+  }
+
+  .feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 380px) {
+  .nav-item {
+    flex-direction: column;
+    gap: 3px;
+  }
+}
+/* ==============================
+   SAFEWAY TRUSTED CIRCLE
+============================== */
+
+.trusted-screen {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 35px 20px;
+  color: #ffffff;
+}
+
+.trusted-screen .back-button {
+  background: #192a32;
+  color: #00e5a8;
+  border: 1px solid #00e5a8;
+  padding: 11px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-bottom: 30px;
+}
+
+.trusted-form-card,
+.trusted-list-card {
+  background: #192630;
+  border: 1px solid rgba(0, 229, 168, 0.25);
+  border-radius: 18px;
+  padding: 25px;
+  margin-top: 22px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.trusted-form-card h3,
+.trusted-list-card h3 {
+  color: #00e5a8;
+  margin-bottom: 20px;
+}
+
+.trusted-form-card label {
+  display: block;
+  color: #aabcc5;
+  font-size: 12px;
+  margin: 16px 0 8px;
+  letter-spacing: 1px;
+}
+
+.trusted-form-card input {
+  width: 100%;
+  padding: 14px;
+  background: #101820;
+  color: #ffffff;
+  border: 1px solid #344954;
+  border-radius: 10px;
+  outline: none;
+  font-size: 15px;
+}
+
+.trusted-form-card input:focus {
+  border-color: #00e5a8;
+  box-shadow: 0 0 10px rgba(0, 229, 168, 0.2);
+}
+
+#addContactButton {
+  width: 100%;
+  margin-top: 22px;
+  padding: 15px;
+  background: #00e5a8;
+  color: #101820;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+#addContactButton:hover {
+  background: #00ffc0;
+  transform: translateY(-2px);
+}
+
+.trusted-contact {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  background: #101820;
+  border: 1px solid #344954;
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 12px;
+}
+
+.trusted-contact strong {
+  color: #ffffff;
+  font-size: 16px;
+}
+
+.trusted-contact p {
+  color: #00a8ff;
+  margin: 7px 0;
+}
+
+.trusted-contact small {
+  color: #aabcc5;
+}
+
+.trusted-contact button {
+  background: #3a2025;
+  color: #ff6b75;
+  border: 1px solid #ff6b75;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.empty-contacts {
+  text-align: center;
+  padding: 30px 10px;
+  color: #aabcc5;
+}
+
+.empty-contacts span {
+  font-size: 35px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.bracelet-sos-info {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  background: rgba(0, 229, 168, 0.08);
+  border: 1px solid rgba(0, 229, 168, 0.25);
+  border-radius: 14px;
+  padding: 18px;
+  margin-top: 22px;
+}
+
+.bracelet-sos-info > span {
+  font-size: 28px;
+}
+
+.bracelet-sos-info strong {
+  color: #00e5a8;
+}
+
+.bracelet-sos-info p {
+  color: #aabcc5;
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .trusted-screen {
+    padding: 25px 14px;
+  }
+
+  .trusted-form-card,
+  .trusted-list-card {
+    padding: 18px;
+  }
+
+  .trusted-contact {
+    align-items: flex-start;
+  }
+}
+/* TRUSTED CONTACT ACTION BUTTONS */
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.contact-action {
+  display: inline-block;
+  text-decoration: none;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  transition: 0.2s;
+}
+
+.call-action {
+  color: #00e5a8;
+  border: 1px solid #00e5a8;
+  background: rgba(0, 229, 168, 0.08);
+}
+
+.message-action {
+  color: #00a8ff;
+  border: 1px solid #00a8ff;
+  background: rgba(0, 168, 255, 0.08);
+}
+
+.contact-actions button {
+  padding: 9px 12px;
+}
+
+.contact-action:hover,
+.contact-actions button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.2);
+}
+
+@media (max-width: 600px) {
+  .contact-actions {
+    width: 100%;
+  }
+}
