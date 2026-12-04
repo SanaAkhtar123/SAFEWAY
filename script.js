@@ -419,11 +419,78 @@ function closeBracelet() {
 }
 
 connectButton.addEventListener("click", openBracelet);
+
+// SAFEWAY BLE BRACELET CONNECTION
+
+const SERVICE_UUID = "12345678-1234-1234-1234-1234567890ab";
+const CHARACTERISTIC_UUID = "abcdefab-1234-1234-1234-abcdefabcdef";
+
+let safewayDevice = null;
+let safewayCharacteristic = null;
+
 const pairBraceletButton = document.getElementById("pairBraceletButton");
 
-pairBraceletButton.addEventListener("click", function () {
-    document.getElementById("pairingMessage").textContent =
-        "No RAKSHA bracelet detected yet. Please build and power on your bracelet first.";
+pairBraceletButton.addEventListener("click", async function () {
+    try {
+        if (!navigator.bluetooth) {
+            showMessage("Bluetooth is not supported in this browser.");
+            return;
+        }
+
+        document.getElementById("pairingMessage").textContent =
+            "Searching for SAFEWAY Bracelet...";
+
+        safewayDevice = await navigator.bluetooth.requestDevice({
+            filters: [{ name: "SAFEWAY-Bracelet" }],
+            optionalServices: [SERVICE_UUID]
+        });
+
+        safewayDevice.addEventListener("gattserverdisconnected", () => {
+            document.getElementById("braceletStatus").textContent = "Disconnected";
+            document.getElementById("bluetoothStatus").textContent = "Disconnected";
+            document.getElementById("pairingMessage").textContent =
+                "Bracelet disconnected. Please reconnect.";
+            safewayCharacteristic = null;
+        });
+
+        const server = await safewayDevice.gatt.connect();
+        const service = await server.getPrimaryService(SERVICE_UUID);
+
+        safewayCharacteristic =
+            await service.getCharacteristic(CHARACTERISTIC_UUID);
+
+        await safewayCharacteristic.startNotifications();
+
+        safewayCharacteristic.addEventListener(
+            "characteristicvaluechanged",
+            function (event) {
+                const value = new TextDecoder().decode(
+                    event.target.value
+                );
+
+                if (value === "SOS") {
+                    document.getElementById("pairingMessage").textContent =
+                        "🚨 SOS received from bracelet!";
+
+                    showMessage("🚨 Bracelet SOS activated!");
+                    alert("EMERGENCY! SOS received from SAFEWAY Bracelet!");
+                }
+            }
+        );
+
+        document.getElementById("braceletStatus").textContent = "Connected";
+        document.getElementById("bluetoothStatus").textContent = "Connected";
+        document.getElementById("pairingMessage").textContent =
+            "SAFEWAY Bracelet connected successfully! 💚";
+
+        showMessage("Bracelet connected!");
+
+    } catch (error) {
+        document.getElementById("pairingMessage").textContent =
+            "Connection failed: " + error.message;
+
+        showMessage("Bluetooth connection failed.");
+    }
 });
 // OPEN AI RAKSHAK SCREEN
 
