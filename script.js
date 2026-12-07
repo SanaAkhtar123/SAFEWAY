@@ -320,18 +320,12 @@ document.querySelectorAll(".feature-card")[1]
 // =================================
 
 
+
 function sendEmergencyWhatsApp() {
     const contacts = getTrustedContacts();
 
     if (contacts.length === 0) {
         showMessage("Please add Trusted Contacts first!");
-        return;
-    }
-
-    const contact = contacts[0];
-
-    if (!contact.phone) {
-        showMessage("Trusted Contact phone number missing!");
         return;
     }
 
@@ -358,58 +352,76 @@ function sendEmergencyWhatsApp() {
                 mapLink +
                 "\n\nPlease contact me immediately.";
 
-            let phone = contact.phone.replace(/\D/g, "");
+            // Remove previous WhatsApp buttons
+            const oldContainer =
+                document.getElementById("openWhatsAppContainer");
 
-            if (phone.length === 10) {
-                phone = "91" + phone;
+            if (oldContainer) {
+                oldContainer.remove();
             }
 
-            const whatsappURL =
-    "whatsapp://send?phone=" + phone +
-    "&text=" + encodeURIComponent(emergencyMessage);
+            // Create a container for all contacts
+            const container = document.createElement("div");
+            container.id = "openWhatsAppContainer";
 
-            // Remove any previous WhatsApp button
-            const oldButton =
-                document.getElementById("openWhatsAppButton");
-
-            if (oldButton) {
-                oldButton.remove();
-            }
-
-            // Create Open WhatsApp button
-            const whatsappButton = document.createElement("button");
-
-            whatsappButton.id = "openWhatsAppButton";
-            whatsappButton.textContent = "OPEN WHATSAPP";
-
-            whatsappButton.style.cssText =
+            container.style.cssText =
                 "position:fixed;" +
-                "bottom:30px;" +
+                "bottom:20px;" +
                 "left:50%;" +
                 "transform:translateX(-50%);" +
                 "z-index:99999;" +
-                "padding:16px 28px;" +
-                "background:#25D366;" +
-                "color:white;" +
-                "border:none;" +
-                "border-radius:12px;" +
-                "font-size:16px;" +
-                "font-weight:bold;" +
-                "cursor:pointer;";
+                "display:flex;" +
+                "flex-direction:column;" +
+                "gap:10px;" +
+                "width:85%;" +
+                "max-width:320px;";
 
-            whatsappButton.addEventListener("click", function () {
-                window.location.href = whatsappURL;
+            contacts.forEach((contact) => {
+                let phone = contact.phone.replace(/\D/g, "");
+
+                if (phone.length === 10) {
+                    phone = "91" + phone;
+                }
+
+                const whatsappURL =
+                    "whatsapp://send?phone=" + phone +
+                    "&text=" + encodeURIComponent(emergencyMessage);
+
+                const button = document.createElement("button");
+
+                button.textContent =
+                    "OPEN WHATSAPP — " + contact.name;
+
+                button.style.cssText =
+                    "padding:14px;" +
+                    "background:#25D366;" +
+                    "color:white;" +
+                    "border:none;" +
+                    "border-radius:12px;" +
+                    "font-size:14px;" +
+                    "font-weight:bold;" +
+                    "cursor:pointer;";
+
+                button.addEventListener("click", function () {
+                    window.location.href = whatsappURL;
+                });
+
+                container.appendChild(button);
             });
 
-            document.body.appendChild(whatsappButton);
+            document.body.appendChild(container);
 
-            showMessage("GPS ready! Tap Open WhatsApp.");
+            showMessage(
+                "GPS ready! WhatsApp alerts prepared for all contacts."
+            );
         },
+
         function (error) {
             showMessage(
                 "GPS unavailable. Please allow location permission."
             );
         },
+
         {
             enableHighAccuracy: true,
             timeout: 15000,
@@ -417,6 +429,7 @@ function sendEmergencyWhatsApp() {
         }
     );
 }
+
 
 
 // Dashboard SOS button
