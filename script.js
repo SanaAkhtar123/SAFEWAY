@@ -365,8 +365,8 @@ function sendEmergencyWhatsApp() {
             }
 
             const whatsappURL =
-                "https://wa.me/" + phone +
-                "?text=" + encodeURIComponent(emergencyMessage);
+    "whatsapp://send?phone=" + phone +
+    "&text=" + encodeURIComponent(emergencyMessage);
 
             // Remove any previous WhatsApp button
             const oldButton =
