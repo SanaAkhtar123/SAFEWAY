@@ -319,6 +319,7 @@ document.querySelectorAll(".feature-card")[1]
 // SAFEWAY EMERGENCY WHATSAPP SOS
 // =================================
 
+
 function sendEmergencyWhatsApp() {
     const contacts = getTrustedContacts();
 
@@ -364,14 +365,50 @@ function sendEmergencyWhatsApp() {
             }
 
             const whatsappURL =
-    "https://api.whatsapp.com/send?phone=" + phone +
-    "&text=" + encodeURIComponent(emergencyMessage);
+                "https://wa.me/" + phone +
+                "?text=" + encodeURIComponent(emergencyMessage);
 
-            showMessage("Opening WhatsApp...");
-            window.location.href = whatsappURL;
+            // Remove any previous WhatsApp button
+            const oldButton =
+                document.getElementById("openWhatsAppButton");
+
+            if (oldButton) {
+                oldButton.remove();
+            }
+
+            // Create Open WhatsApp button
+            const whatsappButton = document.createElement("button");
+
+            whatsappButton.id = "openWhatsAppButton";
+            whatsappButton.textContent = "OPEN WHATSAPP";
+
+            whatsappButton.style.cssText =
+                "position:fixed;" +
+                "bottom:30px;" +
+                "left:50%;" +
+                "transform:translateX(-50%);" +
+                "z-index:99999;" +
+                "padding:16px 28px;" +
+                "background:#25D366;" +
+                "color:white;" +
+                "border:none;" +
+                "border-radius:12px;" +
+                "font-size:16px;" +
+                "font-weight:bold;" +
+                "cursor:pointer;";
+
+            whatsappButton.addEventListener("click", function () {
+                window.location.href = whatsappURL;
+            });
+
+            document.body.appendChild(whatsappButton);
+
+            showMessage("GPS ready! Tap Open WhatsApp.");
         },
         function (error) {
-            showMessage("GPS unavailable. Please allow location permission.");
+            showMessage(
+                "GPS unavailable. Please allow location permission."
+            );
         },
         {
             enableHighAccuracy: true,
@@ -380,6 +417,7 @@ function sendEmergencyWhatsApp() {
         }
     );
 }
+
 
 // Dashboard SOS button
 document.getElementById("sosButton").addEventListener("click", () => {
@@ -461,6 +499,7 @@ if (value.trim() === "SOS") {
     showMessage("Bracelet SOS activated!");
 
     document.getElementById("sosButton").click();
+    showMessage("Dashboard SOS button activated!");
 }
 
             }
