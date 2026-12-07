@@ -364,8 +364,8 @@ function sendEmergencyWhatsApp() {
             }
 
             const whatsappURL =
-                "https://wa.me/" + phone +
-                "?text=" + encodeURIComponent(emergencyMessage);
+    "https://api.whatsapp.com/send?phone=" + phone +
+    "&text=" + encodeURIComponent(emergencyMessage);
 
             showMessage("Opening WhatsApp...");
             window.location.href = whatsappURL;
