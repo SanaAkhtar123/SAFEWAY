@@ -315,91 +315,75 @@ document.querySelectorAll(".feature-card")[1]
 // SAFEWAY EMERGENCY SOS SYSTEM
 // =================================
 
-document.getElementById("sosButton").addEventListener("click", () => {
+// =================================
+// SAFEWAY EMERGENCY WHATSAPP SOS
+// =================================
 
-  const contacts = getTrustedContacts();
+function sendEmergencyWhatsApp() {
+    const contacts = getTrustedContacts();
 
-  if (contacts.length === 0) {
-    showMessage("Please add a Trusted Contact first!");
-    return;
-  }
-
-  if (!navigator.geolocation) {
-    showMessage("Location is not supported by this browser.");
-    return;
-  }
-
-  showMessage("Getting your current location...");
-
-  navigator.geolocation.getCurrentPosition(
-    (position) => {
-
-      const latitude = position.coords.latitude;
-      const longitude = position.coords.longitude;
-
-      const mapLink =
-        `https://www.google.com/maps?q=${latitude},${longitude}`;
-
-      const emergencyMessage =
-        "🚨 EMERGENCY ALERT FROM SAFEWAY 🚨\n\n" +
-        "I need help. This is my current location:\n" +
-        mapLink +
-        "\n\nPlease contact me immediately.";
-
-      const contactOptions = contacts
-        .map((contact, index) =>
-          `${index + 1}. ${contact.name} (${contact.phone})`
-        )
-        .join("\n");
-
-      const choice = prompt(
-        "Choose who to alert:\n\n" +
-        contactOptions +
-        "\n\nEnter contact number:"
-      );
-
-      const selectedIndex = Number(choice) - 1;
-
-      if (
-        choice === null ||
-        !Number.isInteger(selectedIndex) ||
-        selectedIndex < 0 ||
-        selectedIndex >= contacts.length
-      ) {
-        showMessage("SOS cancelled. No message was sent.");
+    if (contacts.length === 0) {
+        showMessage("Please add Trusted Contacts first!");
         return;
-      }
-
-      let phone = contacts[selectedIndex].phone.replace(/\D/g, "");
-
-      // Add India's country code for 10-digit numbers
-      if (phone.length === 10) {
-        phone = "91" + phone;
-      }
-
-      const whatsappURL =
-        "https://wa.me/" + phone +
-        "?text=" + encodeURIComponent(emergencyMessage);
-
-      window.location.href = whatsappURL;
-
-      showMessage("Emergency message prepared. Press Send in WhatsApp.");
-
-    },
-
-    (error) => {
-      showMessage(
-        "Location unavailable. Please allow location access."
-      );
-    },
-
-    {
-      enableHighAccuracy: true,
-      timeout: 15000,
-      maximumAge: 0
     }
-  );
 
+    const contact = contacts[0];
+
+    if (!contact.phone) {
+        showMessage("Trusted Contact phone number missing!");
+        return;
+    }
+
+    if (!navigator.geolocation) {
+        showMessage("GPS is not supported by this browser.");
+        return;
+    }
+
+    showMessage("Getting your current location...");
+
+    navigator.geolocation.getCurrentPosition(
+        function (position) {
+            const latitude = position.coords.latitude;
+            const longitude = position.coords.longitude;
+
+            const mapLink =
+                "https://www.google.com/maps?q=" +
+                latitude + "," + longitude;
+
+            const emergencyMessage =
+                "🚨 EMERGENCY ALERT FROM SAFEWAY 🚨\n\n" +
+                "I need immediate help!\n" +
+                "My current location:\n" +
+                mapLink +
+                "\n\nPlease contact me immediately.";
+
+            let phone = contact.phone.replace(/\D/g, "");
+
+            if (phone.length === 10) {
+                phone = "91" + phone;
+            }
+
+            const whatsappURL =
+                "https://wa.me/" + phone +
+                "?text=" + encodeURIComponent(emergencyMessage);
+
+            showMessage("Opening WhatsApp...");
+            window.location.href = whatsappURL;
+        },
+        function (error) {
+            showMessage("GPS unavailable. Please allow location permission.");
+        },
+        {
+            enableHighAccuracy: true,
+            timeout: 15000,
+            maximumAge: 0
+        }
+    );
+}
+
+// Dashboard SOS button
+document.getElementById("sosButton").addEventListener("click", () => {
+    sendEmergencyWhatsapp();
 });
 
 // Bracelet prototype
@@ -468,13 +452,17 @@ pairBraceletButton.addEventListener("click", async function () {
                     event.target.value
                 );
 
-                if (value === "SOS") {
-                    document.getElementById("pairingMessage").textContent =
-                        "🚨 SOS received from bracelet!";
+                
+if (value.trim() === "SOS") {
 
-                    showMessage("🚨 Bracelet SOS activated!");
-                    alert("EMERGENCY! SOS received from SAFEWAY Bracelet!");
-                }
+    document.getElementById("pairingMessage").textContent =
+        "SOS received from SAFEWAY Bracelet!";
+
+    showMessage("Bracelet SOS activated!");
+
+    sendEmergencyWhatsApp();
+}
+
             }
         );
 
