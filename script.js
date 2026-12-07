@@ -383,7 +383,7 @@ function sendEmergencyWhatsApp() {
 
 // Dashboard SOS button
 document.getElementById("sosButton").addEventListener("click", () => {
-    sendEmergencyWhatsapp();
+    sendEmergencyWhatsApp();
 });
 
 // Bracelet prototype
