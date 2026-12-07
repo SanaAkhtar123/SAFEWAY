@@ -460,7 +460,7 @@ if (value.trim() === "SOS") {
 
     showMessage("Bracelet SOS activated!");
 
-    sendEmergencyWhatsApp();
+    document.getElementById("sosButton").click();
 }
 
             }
